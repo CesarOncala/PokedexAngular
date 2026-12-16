@@ -1,0 +1,39 @@
+<p-paginator
+  [first]="first()"
+  [rows]="rows()"
+  [totalRecords]="totalRecords()"
+  [rowsPerPageOptions]="rowsPerPageOptions"
+  (onPageChange)="onPageChange($event)"
+/>
+
+<div class="search-bar">
+  <p-iconfield iconPosition="left">
+    <p-inputicon class="pi pi-search" />
+    <input
+      #searchInput
+      type="text"
+      pInputText
+      placeholder="Digite o pokémon e pressione 'Enter'"
+      aria-label="Buscar pokémon"
+      [value]="searchText()"
+      (input)="searchText.set(searchInput.value)"
+      (keydown.enter)="search(searchInput.value)"
+    />
+  </p-iconfield>
+</div>
+
+<div class="lista">
+  @let state = result();
+  @switch (state.status) {
+    @case ('loaded') {
+      @for (url of state.value.urls; track url) {
+        <app-poke-card [url]="url" />
+      } @empty {
+        <p class="feedback" role="status">Nenhum pokémon encontrado para "{{ searchedTerm() }}".</p>
+      }
+    }
+    @case ('error') {
+      <p class="feedback" role="alert">Não foi possível carregar os pokémons. Tente novamente em instantes.</p>
+    }
+  }
+</div>

@@ -1,4 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
-body{
-  background-color: black
+/* Global styles. Component tokens live in src/app/theme, PrimeNG layout tweaks in src/styles. */
+@layer primeng;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  font-family: Roboto, 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, 'Lucida Grande', sans-serif;
 }

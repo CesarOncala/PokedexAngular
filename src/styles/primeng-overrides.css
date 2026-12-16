@@ -1,0 +1,59 @@
+/*
+ * Layout details of the legacy md-dark-deeppurple theme that design tokens cannot express.
+ * PrimeNG styles live in the `primeng` cascade layer (see app.config.ts), so these unlayered
+ * rules win without !important or extra specificity.
+ */
+
+/* Native buttons inside components (paginator pages, carousel indicators) follow the app font. */
+button {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.p-card-title,
+.p-card-subtitle {
+  margin-bottom: 0.5rem;
+}
+
+.p-card-content {
+  padding: 1rem 0;
+}
+
+.p-card-footer {
+  padding-top: 1rem;
+}
+
+.p-accordionheader {
+  line-height: 1;
+}
+
+.p-paginator-first,
+.p-paginator-prev,
+.p-paginator-page,
+.p-paginator-next,
+.p-paginator-last {
+  margin: 0.143rem;
+}
+
+.p-paginator .p-select {
+  height: 3rem;
+  margin: 0 0.5rem;
+}
+
+.p-paginator .p-select-label {
+  padding-right: 0;
+  line-height: 1;
+}
+
+.p-tab {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.p-carousel-prev-button,
+.p-carousel-next-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0.5rem;
+}
