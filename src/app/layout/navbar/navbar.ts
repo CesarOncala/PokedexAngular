@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -18,19 +19,24 @@ interface NavItem {
 })
 export class Navbar {
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   protected readonly items: readonly NavItem[] = [
     { label: 'Home', path: '/', icon: 'pi pi-home' },
     { label: 'Pokedex', path: '/pokemons' },
   ];
 
-  /** The tab matching the current URL is highlighted, including on deep links such as /pokemons. */
+  /**
+   * The tab matching the current URL is highlighted, including on deep links such as /pokemons.
+   * The initial value comes from the browser location because `router.url` is still `/` until the
+   * first navigation completes, which would briefly highlight the wrong tab.
+   */
   protected readonly activePath = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       map(({ urlAfterRedirects }) => this.toItemPath(urlAfterRedirects)),
     ),
-    { initialValue: this.toItemPath(this.router.url) },
+    { initialValue: this.toItemPath(this.location.path() || '/') },
   );
 
   private toItemPath(url: string): string {

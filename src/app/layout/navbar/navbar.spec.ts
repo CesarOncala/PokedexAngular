@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
@@ -41,6 +42,20 @@ describe('Navbar', () => {
 
   it('highlights Pokedex on a deep link to /pokemons', async () => {
     expect(activeTab(await renderAt('/pokemons?page=2'))).toBe('Pokedex');
+  });
+
+  it('highlights the tab of the browser URL before the first navigation completes', async () => {
+    TestBed.configureTestingModule({
+      imports: [Navbar],
+      providers: [provideRouter([{ path: 'pokemons', component: Blank }])],
+    });
+    TestBed.inject(Location).go('/pokemons');
+
+    const fixture = TestBed.createComponent(Navbar);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(activeTab(fixture.nativeElement as HTMLElement)).toBe('Pokedex');
   });
 
   it('navigates when a tab is clicked', async () => {
