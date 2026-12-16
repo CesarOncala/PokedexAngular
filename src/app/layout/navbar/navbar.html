@@ -1,0 +1,12 @@
+<p-tabs [value]="activePath()">
+  <p-tablist>
+    @for (item of items; track item.path) {
+      <p-tab [value]="item.path" [routerLink]="item.path">
+        @if (item.icon) {
+          <i [class]="item.icon" aria-hidden="true"></i>
+        }
+        <span>{{ item.label }}</span>
+      </p-tab>
+    }
+  </p-tablist>
+</p-tabs>

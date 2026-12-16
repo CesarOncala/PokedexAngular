@@ -1,0 +1,5 @@
+:host {
+  /* The home page keeps the browser's default serif typography, as in the original design. */
+  font-family: 'Times New Roman', Times, serif;
+  color: yellow;
+}

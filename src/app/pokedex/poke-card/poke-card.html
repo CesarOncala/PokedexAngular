@@ -1,0 +1,105 @@
+@let state = pokemon();
+@if (state.status === 'loaded') {
+  @let pokemon = state.value;
+  @let details = species();
+  <p-card class="poke-card" [header]="pokemon.name" [subheader]="details?.genus ?? ''">
+    <ng-template #header>
+      <span class="pokedex_number">#{{ pokemon.id }}</span>
+      <p-carousel
+        class="sprite-carousel"
+        [value]="pokemon.carouselSprites"
+        [numVisible]="1"
+        [numScroll]="1"
+        [circular]="true"
+        [autoplayInterval]="3000"
+        [responsiveOptions]="responsiveOptions"
+      >
+        <ng-template #item let-sprite>
+          <div class="sprite">
+            <img [src]="sprite" [alt]="pokemon.name" />
+          </div>
+        </ng-template>
+      </p-carousel>
+    </ng-template>
+
+    <ng-template #content>
+      <div class="main_content">
+        <div class="stats">
+          @for (stat of pokemon.stats; track stat.name) {
+            <!-- prettier-ignore -->
+            <span><strong>{{ stat.name }}</strong>: {{ stat.value }}</span>
+          }
+        </div>
+
+        <div class="details">
+          <span><strong>Types: </strong> {{ pokemon.types.join(', ') }}</span>
+          <span><strong>Abilities: </strong> {{ pokemon.abilities.join(', ') }}</span>
+          <span><strong>Height: </strong> {{ pokemon.height }}</span>
+          <span><strong>Weight: </strong> {{ pokemon.weight }}</span>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #footer>
+      <p-accordion [multiple]="true">
+        <p-accordion-panel value="evolutions">
+          <p-accordion-header>Evolutions: {{ details?.evolutions?.length ?? '' }}</p-accordion-header>
+          <p-accordion-content>
+            @if (details?.evolutions; as evolutions) {
+              <ul class="evolutions_list">
+                @for (stage of evolutions; track stage.name) {
+                  <li>{{ stage.name }}</li>
+                }
+              </ul>
+              <div class="evolution_sprites">
+                @for (stage of evolutions; track stage.name) {
+                  @if (stage.sprite) {
+                    <img
+                      [src]="stage.sprite"
+                      [alt]="stage.name"
+                      [class.current]="stage.name === pokemon.speciesName"
+                      loading="lazy"
+                    />
+                  }
+                }
+              </div>
+            }
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="moves">
+          <p-accordion-header>Moves: {{ pokemon.moves.length }}</p-accordion-header>
+          <p-accordion-content>
+            <ul class="pokemon_moves">
+              @for (move of pokemon.moves; track move) {
+                <li>{{ move }}</li>
+              }
+            </ul>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="sprites">
+          <p-accordion-header>Sprites: {{ pokemon.sprites.length }}</p-accordion-header>
+          <p-accordion-content>
+            @for (sprite of pokemon.sprites; track $index) {
+              <img class="mini_sprite" [src]="sprite" alt="" loading="lazy" />
+            }
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="games">
+          <p-accordion-header>Games List: {{ pokemon.games.length }}</p-accordion-header>
+          <p-accordion-content>
+            <ul class="pokemon_moves">
+              @for (game of pokemon.games; track game) {
+                <li>{{ game }}</li>
+              }
+            </ul>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </ng-template>
+  </p-card>
+} @else if (state.status === 'error') {
+  <p class="card_error">Não foi possível carregar este pokémon.</p>
+}
