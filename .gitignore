@@ -4,8 +4,11 @@
 /dist
 /tmp
 /out-tsc
-# Only exists if Bazel was run
 /bazel-out
+
+# Angular CLI cache
+/.angular/cache
+/.angular
 
 # dependencies
 /node_modules
@@ -34,6 +37,7 @@ chrome-profiler-events*.json
 /.sass-cache
 /connect.lock
 /coverage
+.vercel
 /libpeerconnection.log
 npm-debug.log
 yarn-error.log
