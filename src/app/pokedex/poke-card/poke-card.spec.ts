@@ -17,9 +17,9 @@ describe('PokeCard', () => {
   let http: HttpTestingController;
   let element: HTMLElement;
 
-  const text = (selector: string): string => element.querySelector(selector)?.textContent?.trim() ?? '';
+  const text = (selector: string): string => element.querySelector(selector)?.textContent.trim() ?? '';
   const texts = (selector: string): string[] =>
-    Array.from(element.querySelectorAll(selector), (node) => node.textContent?.trim() ?? '');
+    Array.from(element.querySelectorAll(selector), (node) => node.textContent.trim());
 
   async function render(): Promise<void> {
     fixture.detectChanges();
@@ -46,7 +46,9 @@ describe('PokeCard', () => {
     await render();
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.verify();
+  });
 
   it('renders nothing while the Pokémon is loading', () => {
     http.expectOne(pokemonUrl(1));

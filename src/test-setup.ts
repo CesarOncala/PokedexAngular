@@ -8,4 +8,6 @@ class ResizeObserverStub implements ResizeObserver {
   disconnect(): void {}
 }
 
-globalThis.ResizeObserver ??= ResizeObserverStub;
+if (!('ResizeObserver' in globalThis)) {
+  globalThis.ResizeObserver = ResizeObserverStub;
+}

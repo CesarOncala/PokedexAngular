@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 
 import { Navbar } from './navbar';
 
-@Component({ template: '' })
+@Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
 class Blank {}
 
 describe('Navbar', () => {
@@ -26,15 +26,12 @@ describe('Navbar', () => {
   }
 
   const activeTab = (element: HTMLElement): string =>
-    element.querySelector('p-tab[aria-selected="true"]')?.textContent?.trim() ?? '';
+    element.querySelector('p-tab[aria-selected="true"]')?.textContent.trim() ?? '';
 
   it('renders the Home and Pokedex tabs', async () => {
     const element = await renderAt('/');
 
-    expect(Array.from(element.querySelectorAll('p-tab'), (tab) => tab.textContent?.trim())).toEqual([
-      'Home',
-      'Pokedex',
-    ]);
+    expect(Array.from(element.querySelectorAll('p-tab'), (tab) => tab.textContent.trim())).toEqual(['Home', 'Pokedex']);
     expect(element.querySelector('p-tab i.pi-home')).not.toBeNull();
   });
 
@@ -51,7 +48,6 @@ describe('Navbar', () => {
     const router = TestBed.inject(Router);
 
     element.querySelectorAll<HTMLElement>('p-tab')[1]?.click();
-    await TestBed.inject(Router).navigated;
     await new Promise((resolve) => setTimeout(resolve));
 
     expect(router.url).toBe('/pokemons');

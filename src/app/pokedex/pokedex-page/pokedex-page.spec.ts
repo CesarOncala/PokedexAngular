@@ -7,12 +7,12 @@ import type { PokemonPage } from '../data/pokemon.models';
 import { PokedexService } from '../data/pokedex.service';
 import PokedexPage from './pokedex-page';
 
-type PokedexStub = {
+interface PokedexStub {
   getPokemonPage: Mock<(offset: number, limit: number) => Observable<PokemonPage>>;
   findPokemonUrl: Mock<(query: string) => Observable<string | null>>;
   getPokemon: Mock<() => Observable<never>>;
   getSpeciesDetails: Mock<() => Observable<never>>;
-};
+}
 
 const page = (offset: number, limit: number, total = 1302): PokemonPage => ({
   total,
@@ -25,7 +25,7 @@ describe('PokedexPage', () => {
   let pokedex: PokedexStub;
 
   const cardCount = (): number => element.querySelectorAll('app-poke-card').length;
-  const feedback = (): string => element.querySelector('.feedback')?.textContent?.trim() ?? '';
+  const feedback = (): string => element.querySelector('.feedback')?.textContent.trim() ?? '';
   const input = (): HTMLInputElement => element.querySelector<HTMLInputElement>('.search-bar input')!;
 
   async function render(): Promise<void> {
@@ -42,7 +42,7 @@ describe('PokedexPage', () => {
 
   async function clickPage(label: string): Promise<void> {
     const button = Array.from(element.querySelectorAll<HTMLButtonElement>('.p-paginator-page')).find(
-      (candidate) => candidate.textContent?.trim() === label,
+      (candidate) => candidate.textContent.trim() === label,
     );
     button?.click();
     await render();
@@ -79,7 +79,7 @@ describe('PokedexPage', () => {
 
     expect(paginator?.compareDocumentPosition(searchBar!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(input().placeholder).toBe("Digite o pokémon e pressione 'Enter'");
-    expect(element.querySelector('.p-paginator-page-selected')?.textContent?.trim()).toBe('1');
+    expect(element.querySelector('.p-paginator-page-selected')?.textContent.trim()).toBe('1');
   });
 
   it('loads the selected page when the paginator changes', async () => {
@@ -87,7 +87,7 @@ describe('PokedexPage', () => {
 
     expect(pokedex.getPokemonPage).toHaveBeenLastCalledWith(24, 12);
     expect(pokedex.getPokemon).toHaveBeenCalledWith(pokemonUrl(25));
-    expect(element.querySelector('.p-paginator-page-selected')?.textContent?.trim()).toBe('3');
+    expect(element.querySelector('.p-paginator-page-selected')?.textContent.trim()).toBe('3');
   });
 
   it('honours a new page size', async () => {
@@ -141,7 +141,7 @@ describe('PokedexPage', () => {
 
     expect(pokedex.getPokemonPage).toHaveBeenLastCalledWith(0, 12);
     expect(cardCount()).toBe(12);
-    expect(element.querySelector('.p-paginator-page-selected')?.textContent?.trim()).toBe('1');
+    expect(element.querySelector('.p-paginator-page-selected')?.textContent.trim()).toBe('1');
   });
 
   it('clears the search box when paging after a search', async () => {

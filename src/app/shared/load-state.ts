@@ -1,4 +1,4 @@
-import { Observable, OperatorFunction, catchError, map, of, startWith } from 'rxjs';
+import { type Observable, type OperatorFunction, catchError, map, of, startWith } from 'rxjs';
 
 /** Discriminated union describing an async value, so templates can render every state explicitly. */
 export type LoadState<T> =

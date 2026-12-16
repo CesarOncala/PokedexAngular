@@ -27,7 +27,9 @@ describe('PokedexService', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.verify();
+  });
 
   it('uses the public PokéAPI by default', () => {
     expect(TestBed.inject(POKEAPI_BASE_URL)).toBe(API);

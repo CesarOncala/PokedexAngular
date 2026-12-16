@@ -6,9 +6,9 @@ import { Carousel } from 'primeng/carousel';
 import { Card } from 'primeng/card';
 import { catchError, of, switchMap } from 'rxjs';
 
-import { LOADING, type LoadState, toLoadState } from '../../shared/load-state';
+import { LOADING, toLoadState } from '../../shared/load-state';
 import { PokedexService } from '../data/pokedex.service';
-import type { PokemonDetails, SpeciesDetails } from '../data/pokemon.models';
+import type { SpeciesDetails } from '../data/pokemon.models';
 
 @Component({
   selector: 'app-poke-card',
@@ -31,7 +31,7 @@ export class PokeCard {
 
   protected readonly pokemon = toSignal(
     toObservable(this.url).pipe(switchMap((url) => this.pokedex.getPokemon(url).pipe(toLoadState()))),
-    { initialValue: LOADING as LoadState<PokemonDetails> },
+    { initialValue: LOADING },
   );
 
   private readonly speciesUrl = computed(() => {

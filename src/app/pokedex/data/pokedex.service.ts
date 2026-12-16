@@ -1,6 +1,17 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, InjectionToken, inject } from '@angular/core';
-import { Observable, catchError, defer, forkJoin, map, of, shareReplay, startWith, switchMap, throwError } from 'rxjs';
+import {
+  type Observable,
+  catchError,
+  defer,
+  forkJoin,
+  map,
+  of,
+  shareReplay,
+  startWith,
+  switchMap,
+  throwError,
+} from 'rxjs';
 
 import type {
   EvolutionChainResponse,

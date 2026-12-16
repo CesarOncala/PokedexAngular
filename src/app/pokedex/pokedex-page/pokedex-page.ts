@@ -4,7 +4,7 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Paginator, type PaginatorState } from 'primeng/paginator';
-import { Observable, map, switchMap } from 'rxjs';
+import { type Observable, map, switchMap } from 'rxjs';
 
 import { LOADING, type LoadState, toLoadState } from '../../shared/load-state';
 import { PokedexService } from '../data/pokedex.service';
@@ -44,7 +44,7 @@ export default class PokedexPage {
 
   protected readonly result = toSignal(
     toObservable(this.query).pipe(switchMap((query) => this.load(query).pipe(toLoadState()))),
-    { initialValue: LOADING as LoadState<ListResult> },
+    { initialValue: LOADING },
   );
 
   /** Keeps the last known total so the paginator does not collapse while loading or searching. */
